@@ -1,11 +1,13 @@
 'use client'
 
-import { Children, ReactNode, isValidElement, useCallback, useEffect, useMemo, useState } from 'react'
+import { Children, ReactNode, isValidElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SearchInput } from '@/app/components/search-input'
 import { Excerpt, ExcerptProps } from './excerpt'
 
 interface ExcerptData extends Omit<ExcerptProps, 'children'> {
   body: ReactNode
   length: number
+  search: string
 }
 
 function textOf(node: ReactNode): string {
@@ -13,9 +15,21 @@ function textOf(node: ReactNode): string {
   if (typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(textOf).join('')
   if (isValidElement(node)) {
+    if (node.type === 'br') return ' '
     return textOf((node.props as { children?: ReactNode }).children)
   }
   return ''
+}
+
+// Lowercase, unaccented, single-spaced: the form both the haystack
+// and the query are compared in
+function normalize(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
 }
 
 const EXCERPT_KEYS = ['author', 'source', 'year', 'kind', 'lang'] as const
@@ -29,7 +43,13 @@ function collect(node: ReactNode, out: ExcerptData[] = []): ExcerptData[] {
     const isExcerpt = child.type === Excerpt || EXCERPT_KEYS.some(key => key in props)
     if (isExcerpt) {
       const { children: body, ...meta } = props
-      out.push({ ...meta, body, length: textOf(body).length })
+      const text = textOf(body)
+      out.push({
+        ...meta,
+        body,
+        length: text.length,
+        search: normalize([meta.author, meta.source, meta.year, text].filter(Boolean).join(' ')),
+      })
     } else {
       collect(props.children, out)
     }
@@ -72,6 +92,22 @@ export function ExcerptsView({ content }: { content: ReactNode }) {
   const [current, setCurrent] = useState<number | null>(null)
   const [showIndex, setShowIndex] = useState(false)
   const [cols, setCols] = useState(1)
+  const [query, setQuery] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  // Excerpts matching every term of the query, in index order, each
+  // paired with its place in the full collection
+  const shown = useMemo(() => {
+    const all = items.map((item, index) => ({ item, index }))
+    const terms = normalize(query).split(' ').filter(Boolean)
+    if (terms.length === 0) return all
+    return all.filter(({ item }) => terms.every(term => item.search.includes(term)))
+  }, [items, query])
+
+  const setSearch = useCallback((value: string) => {
+    if (inputRef.current) inputRef.current.value = value
+    setQuery(value)
+  }, [])
 
   // Track the responsive column count of the index wall, so the slips
   // can be dealt out in reading order (left to right, then down)
@@ -136,6 +172,36 @@ export function ExcerptsView({ content }: { content: ReactNode }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
+
+      // In the index, the search box owns the keyboard: typing anywhere
+      // funnels into it, so only Escape and Enter act on the wall
+      if (showIndex) {
+        if (e.key === 'Escape') {
+          if (query) {
+            setSearch('')
+            inputRef.current?.blur()
+          } else {
+            closeIndex()
+          }
+          return
+        }
+        if (e.key === 'Enter') {
+          if (shown.length > 0) select(shown[0].index)
+          return
+        }
+        if (e.target === inputRef.current) return
+        if (/^[a-z0-9]$/i.test(e.key)) {
+          e.preventDefault()
+          inputRef.current?.focus()
+          setSearch((inputRef.current?.value ?? '') + e.key)
+        } else if (e.key === 'Backspace') {
+          e.preventDefault()
+          inputRef.current?.focus()
+          setSearch((inputRef.current?.value ?? '').slice(0, -1))
+        }
+        return
+      }
+
       if (e.key === ' ') {
         e.preventDefault()
         draw()
@@ -144,55 +210,66 @@ export function ExcerptsView({ content }: { content: ReactNode }) {
       } else if (e.key === 'ArrowLeft') {
         step(-1)
       } else if (e.key === 'i') {
-        if (showIndex) closeIndex()
-        else openIndex()
-      } else if (e.key === 'Escape') {
-        closeIndex()
+        openIndex()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [draw, step, showIndex, openIndex, closeIndex])
+  }, [draw, step, showIndex, openIndex, closeIndex, query, shown, select, setSearch])
 
   const item = current !== null ? items[current] : null
 
   if (showIndex) {
     return (
       <div className="flex-1 py-10">
-        <div className="flex items-baseline justify-between mb-8">
-          <span className="text-sm tracking-widest text-[#a8a095]">
-            index — {items.length} excerpts
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-3 mb-8">
+          <SearchInput
+            ref={inputRef}
+            defaultValue={query}
+            onSearchChange={setQuery}
+            placeholder="author, source, text"
+            className="order-3 basis-full sm:order-1 sm:basis-auto"
+          />
+          <span className="order-1 sm:order-2 sm:ml-auto text-sm tracking-widest text-[#a8a095] shrink-0">
+            {query ? `${shown.length}/${items.length}` : `index — ${items.length} excerpts`}
           </span>
           <button
             onClick={e => { e.currentTarget.blur(); closeIndex() }}
-            className="text-[#a8a095] hover:text-[#ff2957] text-sm"
+            className="order-2 sm:order-3 ml-auto sm:ml-0 text-[#a8a095] hover:text-[#ff2957] text-sm shrink-0"
           >
             [ back ]
           </button>
         </div>
-        <div className="flex gap-4">
-          {Array.from({ length: cols }, (_, c) => (
-            <div key={c} className="flex-1 min-w-0">
-              {items.map((it, i) => i % cols === c && (
-                <button
-                  key={i}
-                  onClick={() => select(i)}
-                  style={{ animationDelay: `${Math.min(i * 35, 600)}ms` }}
-                  className={`block w-full text-left mb-4 p-4 border transition-all duration-150 bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] hover:border-[#ff2957] hover:-translate-y-0.5 hover:rotate-0 animate-[excerpt-in_0.4s_ease-out_both] ${TILTS[i % TILTS.length]} ${i === current ? 'border-[#ff2957]/70' : 'border-[#a8a095]/25'}`}
-                >
-                  <div className="text-xs text-[#a8a095] mb-2">
-                    n° <span className="text-[#ff2957]">{i + 1}</span>
-                    <Tags item={it} />
-                  </div>
-                  <div className={`text-sm line-clamp-5 [&_p]:mb-2 [&_p:last-child]:mb-0 ${it.kind === 'verse' ? 'italic' : ''}`}>
-                    {it.body}
-                  </div>
-                  <Attribution item={it} className="mt-3 text-xs text-right" />
-                </button>
-              ))}
-            </div>
-          ))}
-        </div>
+        {shown.length === 0 ? (
+          <p className="text-sm text-[#a8a095]/60">nothing matches.</p>
+        ) : (
+          <div className="flex gap-4">
+            {Array.from({ length: cols }, (_, c) => (
+              <div key={c} className="flex-1 min-w-0">
+                {shown.map(({ item: it, index: i }, pos) => pos % cols === c && (
+                  <button
+                    key={i}
+                    onClick={() => select(i)}
+                    style={{ animationDelay: `${Math.min(pos * 35, 600)}ms` }}
+                    className={`block w-full text-left mb-4 p-4 border transition-all duration-150 bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] hover:border-[#ff2957] hover:-translate-y-0.5 hover:rotate-0 animate-[excerpt-in_0.4s_ease-out_both] ${TILTS[i % TILTS.length]} ${i === current ? 'border-[#ff2957]/70' : 'border-[#a8a095]/25'}`}
+                  >
+                    <div className="text-xs text-[#a8a095] mb-2">
+                      n° <span className="text-[#ff2957]">{i + 1}</span>
+                      <Tags item={it} />
+                    </div>
+                    <div className={`text-sm line-clamp-5 [&_p]:mb-2 [&_p:last-child]:mb-0 ${it.kind === 'verse' ? 'italic' : ''}`}>
+                      {it.body}
+                    </div>
+                    <Attribution item={it} className="mt-3 text-xs text-right" />
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-8 text-center text-xs text-[#a8a095]/60 portrait:hidden">
+          type — search · enter — open the first match · esc — clear, then back
+        </p>
       </div>
     )
   }

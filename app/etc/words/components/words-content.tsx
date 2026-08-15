@@ -1,7 +1,7 @@
 'use client'
 
 import { Children, ReactNode, isValidElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { SearchInput } from './search-input'
+import { SearchInput } from '@/app/components/search-input'
 import { WordsSoup } from './words-soup'
 import { WordModal } from './word-modal'
 import { Word, WordProps, slugify } from './word'
