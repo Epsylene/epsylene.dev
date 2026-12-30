@@ -2,79 +2,426 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #131418;
-  --gray: #a8a095;
+  color-scheme: light dark;
+  --background: #f8f4ea;
+  --foreground: #28231d;
+  --gray: #746b5d;
+  --rule: #d9d0be;
+  --accent: #b8173f;
+
+  /* One column of text, with a margin for everything secondary */
+  --text: 37rem;
+  --gap: 2.5rem;
+  --margin: 14rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1b1917;
+    --foreground: #e3ddd2;
+    --gray: #a39a8b;
+    --rule: #3b3731;
+    --accent: #ff6b88;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gray: var(--gray);
+  --color-accent: var(--accent);
+  --font-mono: var(--font-berkeley-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #181a1b;
-    --foreground: #e3e1de;
-    --gray: #a8a095;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-size: large;
-  font-family:
-    var(--font-berkeley-mono),
-    "Roboto Mono",
-    monospace;
-}
-
-.font-unicode {
-  font-family: "Roboto Mono", monospace;
-  font-size: large;
-}
-
-::selection {
-  background-color: #fffba0;
-  color: #0d122b;
-}
-
-@layer components {
-  .text p {
-    @apply mb-6;
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
   }
 
-  .text a {
-    @apply text-red-400 border-b-[1px];
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-garamond), Garamond, Georgia, "Noto Serif CJK JP", "Hiragino Mincho ProN", serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-variant-numeric: oldstyle-nums;
+    overflow-wrap: break-word;
   }
 
-  .text a:hover {
-    @apply bg-red-400 text-white border-b-[2px] border-red-400;
+  a {
+    color: var(--accent);
   }
 
-  .text ul {
-    @apply mb-6;
-    list-style: none;
+  a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
-  .text li {
-    margin-left: 1.5em;
-     /* Add a custom bullet using the ::before pseudo-element */
-    position: relative;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
-  .text li::before {
-    content: "*";
-    position: absolute;
-    left: -1.5em;
-    color: var(--gray);
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: #fffba0;
+    color: #28231d;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    line-height: 1.1;
+    text-wrap: pretty;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+  }
+
+  pre {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 1px solid var(--rule);
+    line-height: 1.55;
+  }
+
+  pre code {
+    font-size: 1em;
   }
 }
 
 /*
- * Excerpts
+ * Page frame
+ */
+@layer components {
+  .site-header,
+  .page {
+    width: 100%;
+    max-width: calc(var(--text) + var(--gap) + var(--margin) + 3rem);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 2rem;
+    padding-block: 2rem 3.5rem;
+  }
+
+  .site-name {
+    color: var(--foreground);
+    font-size: 1.5rem;
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .site-header nav a {
+    color: var(--gray);
+  }
+
+  .site-header nav a:hover,
+  .site-header nav a[aria-current] {
+    color: var(--accent);
+  }
+
+  .page {
+    padding-bottom: 6rem;
+  }
+
+  .page.fill {
+    min-height: calc(100vh - 8rem);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem;
+  }
+
+  .page > h1 {
+    margin-bottom: 1.75rem;
+  }
+
+  .page:not(.wide) > :is(p, h1, h2, h3, ul, ol, blockquote),
+  .article-header,
+  .prose-text {
+    max-width: var(--text);
+  }
+
+  .page > p,
+  .page > ul {
+    margin-bottom: 1.25rem;
+  }
+
+  .page > ul > li + li {
+    margin-top: 0.4rem;
+  }
+
+  .page > h2,
+  .prose-text h2 {
+    margin: 3rem 0 1rem;
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .heading-link {
+    color: inherit;
+  }
+
+  .subtitle {
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    color: var(--gray);
+  }
+
+  /*
+   * Home
+   */
+  .home > p:first-child {
+    font-size: 1.45rem;
+    line-height: 1.45;
+  }
+
+  /*
+   * Entries: a title and its description, with an aside in the margin
+   */
+  .entry {
+    margin-bottom: 1.5rem;
+  }
+
+  .entry-body {
+    max-width: var(--text);
+  }
+
+  .entry h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .entry-org {
+    font-weight: 400;
+  }
+
+  .entry-aside {
+    color: var(--gray);
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .entry-aside img {
+    width: 100%;
+    max-width: var(--margin);
+    height: auto;
+    margin-top: 0.5rem;
+  }
+
+  .projects .entry {
+    margin-bottom: 2.75rem;
+  }
+
+  details {
+    margin-top: 0.5rem;
+  }
+
+  summary {
+    width: fit-content;
+    color: var(--gray);
+    cursor: pointer;
+  }
+
+  summary:hover {
+    color: var(--accent);
+  }
+
+  details :is(ul, ol) {
+    margin: 0.5rem 0 0.75rem 1.5rem;
+    list-style: disc;
+  }
+
+  details ol {
+    list-style: decimal;
+  }
+
+  details p {
+    margin-top: 0.5rem;
+  }
+
+  /*
+   * Articles
+   */
+  .article-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .article-header .subtitle {
+    margin: 0.6rem 0 0;
+  }
+
+  .toc {
+    margin-top: 1.5rem;
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .prose-text > :is(p, ul, ol, blockquote, table) {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose-text h3 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .prose-text :is(ul, ol) {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  .prose-text ol {
+    list-style: decimal;
+  }
+
+  .prose-text li {
+    margin-bottom: 0.75rem;
+  }
+
+  .prose-text li::marker {
+    color: var(--gray);
+  }
+
+  .prose-text blockquote {
+    padding-left: 1.5rem;
+    font-style: italic;
+  }
+
+  .prose-text figure {
+    margin: 2rem 0;
+  }
+
+  .prose-text figcaption {
+    margin-top: 0.6rem;
+    color: var(--gray);
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .prose-text table {
+    display: block;
+    max-width: fit-content;
+    overflow-x: auto;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .prose-text :is(th, td) {
+    padding: 0.3rem 1.25rem 0.3rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  .prose-text sup {
+    font-size: 0.7em;
+    line-height: 0;
+  }
+
+  .margin-note {
+    display: none;
+  }
+
+  .prose-text :is(.footnotes, #bibliography-section) {
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .footnotes h2.sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .footnote-number {
+    margin-right: 0.2em;
+  }
+
+  .csl-entry {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+}
+
+/* Wide enough for the margin */
+@media (min-width: 60rem) {
+  .entry {
+    display: grid;
+    grid-template-columns: var(--text) var(--margin);
+    gap: var(--gap);
+  }
+
+  .entry-aside {
+    padding-top: 0.15rem;
+  }
+
+  /*
+   * Notes sit beside their reference. Long ones are cut short so that
+   * they don't push the following notes away from the text; pointing at
+   * a note, or at its reference, shows it whole on top of the others.
+   */
+  .margin-note {
+    display: block;
+    position: relative;
+    float: right;
+    clear: right;
+    width: var(--margin);
+    max-height: 4.2rem;
+    margin-right: calc(-1 * (var(--gap) + var(--margin)));
+    margin-bottom: 0.9rem;
+    overflow: hidden;
+    color: var(--gray);
+    font-size: 1rem;
+    font-style: normal;
+    line-height: 1.4rem;
+    mask-image: linear-gradient(#000 2.8rem, transparent 4.2rem);
+  }
+
+  .margin-note-content {
+    display: block;
+  }
+
+  .margin-note b {
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .margin-note:is(:hover, :focus-within),
+  sup:is(:hover, :focus-within) + .margin-note {
+    z-index: 1;
+    overflow: visible;
+    color: var(--foreground);
+    mask-image: none;
+  }
+
+  .margin-note:is(:hover, :focus-within) .margin-note-content,
+  sup:is(:hover, :focus-within) + .margin-note .margin-note-content {
+    background: var(--background);
+    box-shadow: 0 0 0 0.5rem var(--background);
+  }
+}
+
+/*
+ * Excerpts and words
  */
 @keyframes excerpt-in {
   from {
@@ -90,179 +437,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class*="excerpt-in"] {
     animation: none;
-  }
-}
-
-/*
- * Page layout
- */
-.page-layout {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  gap: 2rem;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.toc-sidebar {
-  position: relative;
-}
-
-.content {
-  position: relative;
-  min-width: 0;
-  margin-left: 0.5em;
-}
-
-/*
- * Title
- */
-.title {
-  font-size: xx-large;
-  font-weight: 600;
-}
-
-.no-list-style {
-  @apply list-none;
-}
-
-table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-/*
- * Inline note
- */
-.inline-note {
-  display: block;
-  padding: 1em;
-}
-
-/*
- * Footnotes
- */
-.footnotes {
-  /* @apply hidden; */
-}
-
-.footnotes {
-  @apply mb-2 text-[16px];
-}
-
-.footnote-number {
-  font-size: 16px !important;
-}
-
-.footnotes #notes-et-references {
-  visibility: hidden;
-  height: 0;
-  margin: 0.5em;
-}
-
-.footnote-number {
-  @apply text-lg font-semibold;
-  letter-spacing: 0.08em;
-}
-
-.margin-note {
-  display: none;
-}
-
-.margin-note.expanded {
-  @apply block text-sm leading-[1.15];
-  float: right;
-  clear: right;
-  width: 250px;
-  background-color: #171717;
-  border-radius: 0.5em;
-  margin-right: -18rem;
-  margin-top: -2em;
-  margin-bottom: 0.4rem;
-  padding: 1em;
-  font-size: 0.85rem;
-  position: relative;
-  isolation: isolate;
-}
-
-/*
- * Table of Contents
- */
-.toc-div {
-  position: sticky;
-  top: 3rem;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-}
-
-.toc-list {
-  font-size: smaller;
-}
-
-.toc-title {
-  font-size: x-large;
-}
-
-.toc-item {
-  margin-left: 1.5em;
-  font-weight: 600;
-  opacity: 0.8;
-}
-
-.toc-item.active {
-  opacity: 1;
-}
-
-.toc-item a:hover {
-  opacity: 0.7;
-}
-
-.toc-item.toc-level-2 {
-  list-style-type: disc;
-}
-
-.toc-item.toc-level-3 {
-  list-style-type: circle;
-}
-
-/*
- * Bibliography
- */
-.csl-bib-body {
-  margin-left: 1em;
-  width: 90%;
-}
-
-.csl-entry {
-  margin-bottom: 0.5em;
-  font-size: smaller;
-}
-
-/*
- * Responsive styles
- */
-@media (max-width: 1200px) {
-  .page-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .toc-sidebar {
-    display: none;
-  }
-
-  .content {
-    max-width: 38em;
-    margin: 0 auto;
-  }
-
-  .footnotes {
-    @apply block mt-8 pt-8 border-t border-gray-300 text-sm;
-  }
-
-  .margin-note {
-    @apply hidden;
   }
 }

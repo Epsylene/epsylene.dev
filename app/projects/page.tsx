@@ -1,53 +1,52 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import path from 'path'
-import fs from 'fs'
-
+import Image from 'next/image'
+import { ReactNode } from 'react'
 import { compileMDX } from 'next-mdx-remote/rsc'
-import { projectComponents } from '@/app/projects/components/card'
-import remarkGfm from 'remark-gfm'
-import matter from 'gray-matter'
+import { Entry } from '@/app/components/entry'
+import { headings } from '@/app/components/headings'
+import { getPage } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'My projects',
+  description: 'Programming projects: rendering, emulators, systems',
 }
 
-export default async function ProjectsPage() {
-  const filePath = path.join(process.cwd(), 'content', 'projects.mdx')
-  const file = fs.readFileSync(filePath, 'utf-8')
+function Project({ title, link, image, children }: {
+  title: string
+  link?: string
+  image: string
+  children: ReactNode
+}) {
+  return (
+    <Entry
+      title={title}
+      href={link}
+      aside={<Image src={image} alt="" width={448} height={336} />}
+    >
+      {children}
+    </Entry>
+  )
+}
 
-  // Parse frontmatter
-  const { data: meta, content: source } = matter(file)
+function Info({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details>
+      <summary>{title}</summary>
+      {children}
+    </details>
+  )
+}
 
+export default async function Projects() {
   const { content } = await compileMDX({
-    source,
-    components: {
-      ...projectComponents,
-    },
-    options: {
-      mdxOptions: {
-        remarkPlugins: [
-          remarkGfm,
-        ],
-      }
-    }
+    source: getPage('projects'),
+    components: { ...headings, Project, Info },
   })
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <section className="mb-8">
-        <h1 className="text-5xl">
-          Projects
-        </h1>
-        <div className="mt-0">
-          <Link href='/' className="text-neutral-600 dark:text-neutral-300 hover:underline">
-            « Back
-          </Link>
-        </div>
-      </section>
-
+    <main className="page projects">
+      <h1>Projects</h1>
       {content}
-    </div>
+    </main>
   )
 }

@@ -1,23 +1,23 @@
-Welcome to my personal website. Here you can find [information about me](#about-me), [links to my programming projects](#code), {/*[miscellaneous notes and writings](/notes),*/} and [some other things](/etc).
+I’m Victor Rodriguez, an HPC research engineer currently working for the [CALCULS](https://www.lsce.ipsl.fr/en/climat-cycles/calculs/) team at CEA/LSCE. I like understanding how computers work, and I’m particularly interested in performance optimization and parallel programming. Outside of work, I enjoy reading about languages and history, cooking, and spending time with friends. There is more on the [about page](/about).
 
-## About me
+<RecentWriting />
 
-I'm an HPC research engineer currently working for the [CALCULS](https://www.lsce.ipsl.fr/en/climat-cycles/calculs/) team at CEA/LSCE. I like understanding how computers work, and I'm particularly interested in performance optimization and parallel programming. Outside of work, I enjoy reading about languages and history, cooking, and spending time with friends.
+## Projects
 
-## Code
+<Entry title="minigl" href="https://github.com/Epsylene/minigl" aside="C++, OpenGL">
+A small library with the common functionality of my graphics projects: a (varyingly) thin wrapper over OpenGL, mesh loading, math, and an application class.
+</Entry>
 
-Here are some of my programming projects:
+<Entry title="Ilya" href="https://github.com/Epsylene/ilya" aside="C++">
+A ray tracer based on the [Ray Tracing in One Weekend](https://raytracing.github.io/) series, with a BVH, importance sampling, volumes and defocus blur.
+</Entry>
 
-- [minigl](https://github.com/Epsylene/minigl): **A small OpenGL wrapper library**
-  
-  This is a small library I wrote to provide common functionality for my graphics programming projects. It includes a (varyingly) thin wrapper over the core OpenGL API, comprising abstractions for things like shaders, textures, framebuffers, and more. It also includes small utilities for math and mesh loading, and an application class that uses GLFW to create a window and manage the OpenGL context, inputs, and render loop.
+<Entry title="caliban" href="https://github.com/Epsylene/caliban" aside="Rust, Vulkan">
+A Vulkan renderer that follows the [Rust Vulkan tutorial](https://kylemayes.github.io/vulkanalia/introduction.html), up to mipmaps, multisampling and push constants.
+</Entry>
 
-- [Ilya](https://github.com/Epsylene/ilya): **A simple raytracer**
+The others are on the [projects page](/projects) and on [GitHub](https://github.com/Epsylene).
 
-  This is a simple ray tracer based on the [Ray Tracing in One Weekend](https://raytracing.github.io/) series, written in C++. It features ray-sphere and ray-quad intersection, Lambertian diffusion, specular reflections, transparent and emissive materials, isotropic media, color/image and Perlin noise textures, a BVH acceleration structure, instancing, importance sampling, next-neighbor resampling, and defocus blur.
+## Reading
 
-- [caliban](https://github.com/Epsylene/caliban): **Vulkan engine**
-
-  Implementation of the [Rust Vulkan tutorial](https://kylemayes.github.io/vulkanalia/introduction.html) to learn Vulkan. It features error checking with validation layers, a complete render pass and pipeline, shader modules, vertex buffers, index buffers, staging buffers, uniform buffers, command buffers, the Vulkan Triangle, samplers and textures, a depth buffer, OBJ model loading, mipmaps, multisample antialiasing (MSAA), and push constants.
-
-You can find more on the [projects page](/projects) or on my [GitHub profile](https://github.com/Epsylene).
+I keep a book of [excerpts](/reading/excerpts) from what I read, and a collection of [words](/reading/words) with their etymologies.

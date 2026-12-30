@@ -1,53 +1,53 @@
 import fs from 'fs'
 import path from 'path'
-import { notFound } from 'next/navigation'
 import matter from 'gray-matter'
-import { Vibrant } from 'node-vibrant/node'
 
-export function getPostsDirectory() {
-  return path.join(process.cwd(), 'content')
+const CONTENT = path.join(process.cwd(), 'content')
+const POSTS = path.join(CONTENT, 'posts')
+
+export interface Post {
+  slug: string
+  title: string
+  date: Date
+  lang: 'en' | 'fr'
+  topic?: string
+  draft: boolean
+  source: string
 }
 
-export function getPostSlugs() {
-  // Read all files in the posts folder
-  const postsDirectory = getPostsDirectory()
-  
-  let entries
-  try {
-    entries = fs.readdirSync(postsDirectory, { withFileTypes: true })
-  } catch (error) {
-    return []
+// Source of a standalone page, without its frontmatter
+export function getPage(name: string): string {
+  return matter(fs.readFileSync(path.join(CONTENT, `${name}.mdx`), 'utf-8')).content
+}
+
+export function getPost(slug: string): Post {
+  const { data, content } = matter(fs.readFileSync(path.join(POSTS, `${slug}.mdx`), 'utf-8'))
+  return {
+    slug,
+    title: data.title,
+    date: new Date(data.date),
+    lang: data.lang ?? 'en',
+    topic: data.topic,
+    draft: data.draft === true,
+    source: content,
   }
-
-  // Remove .mdx extension to get slugs
-  return entries
-    .map(file => (
-      file.name.replace(/\.mdx$/, '')
-    )
-  )
 }
 
-export function getPost(slug: string) {
-  const file = path.join(getPostsDirectory(), `${slug}.mdx`)
-  
-  let post
-  try {
-    post = fs.readFileSync(file, 'utf-8')
-  } catch (error) {
-    return notFound()
-  }
-
-  return post
+// Published articles, newest first. Drafts are left out everywhere, so
+// they get neither a link nor a page
+export function getPosts(): Post[] {
+  if (!fs.existsSync(POSTS)) return []
+  return fs.readdirSync(POSTS)
+    .filter(file => file.endsWith('.mdx'))
+    .map(file => getPost(file.replace(/\.mdx$/, '')))
+    .filter(post => !post.draft)
+    .sort((a, b) => b.date.getTime() - a.date.getTime())
 }
 
-export function getPostMeta(slug: string) {
-  const post = getPost(slug)
-  const { data: meta, content } = matter(post)
-  return meta
-}
-
-export function formatDate(date) {
-  return new Date(date).toISOString().split('T')[0]
+export function formatDate(date: Date, lang = 'en') {
+  return date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  })
 }
 
 export function slugify(str: string) {
@@ -71,14 +71,4 @@ export function getTextContent(node: React.ReactNode): string {
   }
 
   return ''
-}
-
-export async function extractImageColor(imagePath: string): Promise<string> {
-  const filePath = path.join(process.cwd(), 'public', imagePath)
-  const palette = await Vibrant.from(filePath).getPalette()
-  
-  // Get a muted or dark muted swatch for subtlety
-  const swatch = palette.DarkMuted || palette.Muted || palette.Vibrant
-  
-  return swatch?.hex || '#000' // fallback to black
 }

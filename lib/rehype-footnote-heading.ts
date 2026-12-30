@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit'
 import type { Root, Element } from 'hast'
 
-export default function rehypeFootnoteHeading() {
+export default function rehypeFootnoteHeading(label: string) {
   return (tree: Root) => {
     visit(tree, 'element', (node: Element) => {
       if (
@@ -10,7 +10,7 @@ export default function rehypeFootnoteHeading() {
       ) {
         const firstChild = node.children[0]
         if (firstChild && firstChild.type === 'text') {
-          firstChild.value = 'Notes et références'
+          firstChild.value = label
         }
       }
     })

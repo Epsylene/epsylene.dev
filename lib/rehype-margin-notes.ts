@@ -68,17 +68,17 @@ export default function rehypeMarginNotes() {
               children: [
                 {
                   type: 'element',
-                  tagName: 'b',
-                  properties: {},
-                  children: [{ type: 'text', value: `${footnoteNum}. ` }]
-                },
-                {
-                  type: 'element',
                   tagName: 'span',
-                  properties: {
-                    className: 'margin-note-content'
-                  },
-                  children: content
+                  properties: { className: ['margin-note-content'] },
+                  children: [
+                    {
+                      type: 'element',
+                      tagName: 'b',
+                      properties: {},
+                      children: [{ type: 'text', value: `${footnoteNum}. ` }]
+                    },
+                    ...content
+                  ]
                 }
               ]
             }

@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit'
 import { Root, Element } from 'hast'
 
-export default function rehypeMoveBibliography() {
+export default function rehypeMoveBibliography(label: string) {
   return (tree: Root) => {
     let bibliographyNode = null
     let bibliographyIndex = null
@@ -34,7 +34,7 @@ export default function rehypeMoveBibliography() {
             type: 'element',
             tagName: 'h2',
             properties: {},
-            children: [{ type: 'text', value: 'Bibliographie' }],
+            children: [{ type: 'text', value: label }],
           },
           bibliographyNode,
         ],

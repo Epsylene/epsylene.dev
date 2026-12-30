@@ -1,32 +1,15 @@
-import React from 'react'
+import { ReactNode } from 'react'
 import { slugify, getTextContent } from '@/lib/utils'
 
-export default function createHeading(level) {
-  const Heading = ({ children }) => {
-    const text = getTextContent(children)
-    const slug = slugify(text)
+export default function createHeading(level: 2 | 3 | 4) {
+  const Tag = `h${level}` as const
 
-    // Font sizes based on heading level
-    const size = {
-      1: 'text-4xl',
-      2: 'text-3xl',
-      3: 'text-2xl',
-      4: 'text-xl',
-      5: 'text-lg',
-      6: 'text-base',
-    }
-    
-    return React.createElement(
-      `h${level}`,
-      { id: slug, className: `relative group ${size[level]} mb-6` },
-      React.createElement('a', {
-        href: `#${slug}`,
-        key: `link-${slug}`,
-        className: 'absolute -left-6 pr-2 text-[#ff2957] no-underline cursor-pointer hover:underline',
-      }, React.createElement('span', {
-        className: 'invisible group-hover:visible',
-      }, '#')),
-      children
+  const Heading = ({ children }: { children?: ReactNode }) => {
+    const slug = slugify(getTextContent(children))
+    return (
+      <Tag id={slug}>
+        <a href={`#${slug}`} className="heading-link">{children}</a>
+      </Tag>
     )
   }
 
@@ -34,14 +17,8 @@ export default function createHeading(level) {
   return Heading
 }
 
-export function Heading({ children }: { children: React.ReactNode }) {
-  const text = getTextContent(children)
-  const slug = slugify(text)
-  
-  return (
-    <h2 className="text-2xl mb-4">
-      <a href={`#${slug}`} className="before:content-['#'] before:text-[#a8a095] no-underline hover:underline mr-3"></a>
-      {children}
-    </h2>
-  )
+export const headings = {
+  h2: createHeading(2),
+  h3: createHeading(3),
+  h4: createHeading(4),
 }

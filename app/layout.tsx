@@ -1,37 +1,31 @@
 import type { Metadata } from "next";
+import { EB_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
-export const berkeleyMono = localFont({
+// Greek and Cyrillic are needed by the etymologies in /reading/words
+const garamond = EB_Garamond({
+  subsets: ["latin", "latin-ext", "greek", "greek-ext", "cyrillic"],
+  style: ["normal", "italic"],
+  variable: "--font-garamond",
+});
+
+const berkeleyMono = localFont({
   src: [
-    {
-      path: "../public/fonts/BerkeleyMono-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/BerkeleyMono-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/BerkeleyMono-Italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/BerkeleyMono-BoldItalic.woff2",
-      weight: "700",
-      style: "italic",
-    }
+    { path: "../public/fonts/BerkeleyMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/BerkeleyMono-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../public/fonts/BerkeleyMono-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../public/fonts/BerkeleyMono-BoldItalic.woff2", weight: "700", style: "italic" },
   ],
   variable: "--font-berkeley-mono",
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: "epsylene",
-  description: "Personal page",
+  title: { default: "epsylene", template: "%s — epsylene" },
+  description: "Victor Rodriguez: high-performance computing, history and languages",
 };
 
 export default function RootLayout({
@@ -40,8 +34,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={berkeleyMono.variable}>
+    <html lang="en" className={`${garamond.variable} ${berkeleyMono.variable}`}>
+      <body>
+        <SiteHeader />
         {children}
         <Analytics />
       </body>
