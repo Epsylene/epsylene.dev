@@ -164,7 +164,6 @@ export function WordsSoup({ words, onSelect, frozen }: WordsSoupProps) {
             onSelect(w.id)
           }}
           className="text-lg leading-none text-foreground hover:text-accent transition-[transform,color] duration-100 ease-out"
-          style={{ wordSpacing: '-0.25em' }}
         >
           {w.title}
         </a>

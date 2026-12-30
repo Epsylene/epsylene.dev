@@ -20,7 +20,7 @@ export function WordModal({ word, onClose }: WordModalProps) {
         className="bg-background border border-gray/30 text-foreground shadow-xl max-w-3xl w-full p-6 my-auto portrait:text-sm animate-[excerpt-in_0.3s_ease-out_both]"
       >
         <div className="flex items-start justify-between gap-4 mb-4">
-          <h2 className="text-3xl portrait:text-2xl text-accent font-bold" style={{ wordSpacing: '-0.2em' }}>
+          <h2 className="text-3xl portrait:text-2xl text-accent font-bold">
             {word.title}
           </h2>
           <button
