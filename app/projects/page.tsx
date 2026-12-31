@@ -11,8 +11,9 @@ export const metadata: Metadata = {
   description: 'Programming projects: rendering, emulators, systems',
 }
 
-function Project({ title, link, image, children }: {
+function Project({ title, date, link, image, children }: {
   title: string
+  date?: string
   link?: string
   image: string
   children: ReactNode
@@ -20,6 +21,7 @@ function Project({ title, link, image, children }: {
   return (
     <Entry
       title={title}
+      date={date}
       href={link}
       aside={<Image src={image} alt="" width={448} height={336} />}
     >

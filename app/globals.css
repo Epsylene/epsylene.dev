@@ -216,6 +216,14 @@
     font-weight: 400;
   }
 
+  .entry-date {
+    margin-left: 0.35rem;
+    color: var(--gray);
+    font-size: 0.95rem;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
   .entry-aside {
     color: var(--gray);
     font-size: 0.95rem;
@@ -230,7 +238,15 @@
   }
 
   .projects .entry {
-    margin-bottom: 2.75rem;
+    margin-bottom: 3.25rem;
+  }
+
+  .projects .entry h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .projects .entry-aside {
+    margin-top: 1rem;
   }
 
   /*
@@ -348,6 +364,10 @@
 
   .entry-aside {
     padding-top: 0.15rem;
+  }
+
+  .projects .entry-aside {
+    margin-top: 0;
   }
 
   /*
