@@ -28,19 +28,10 @@ function Project({ title, link, image, children }: {
   )
 }
 
-function Info({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <details>
-      <summary>{title}</summary>
-      {children}
-    </details>
-  )
-}
-
 export default async function Projects() {
   const { content } = await compileMDX({
     source: getPage('projects'),
-    components: { ...headings, Project, Info },
+    components: { ...headings, Project },
   })
 
   return (

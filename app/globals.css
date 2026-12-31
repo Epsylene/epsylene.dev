@@ -233,33 +233,6 @@
     margin-bottom: 2.75rem;
   }
 
-  details {
-    margin-top: 0.5rem;
-  }
-
-  summary {
-    width: fit-content;
-    color: var(--gray);
-    cursor: pointer;
-  }
-
-  summary:hover {
-    color: var(--accent);
-  }
-
-  details :is(ul, ol) {
-    margin: 0.5rem 0 0.75rem 1.5rem;
-    list-style: disc;
-  }
-
-  details ol {
-    list-style: decimal;
-  }
-
-  details p {
-    margin-top: 0.5rem;
-  }
-
   /*
    * Articles
    */
