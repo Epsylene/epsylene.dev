@@ -59,10 +59,10 @@ function collect(node: ReactNode, out: ExcerptData[] = []): ExcerptData[] {
 
 // The shorter the excerpt, the larger it is set
 function sizeClass(length: number): string {
-  if (length < 90) return 'text-2xl md:text-3xl leading-normal'
-  if (length < 260) return 'text-xl md:text-2xl leading-normal'
-  if (length < 600) return 'text-lg md:text-xl leading-relaxed'
-  return 'text-base md:text-lg leading-relaxed'
+  if (length < 90) return 'text-xl md:text-2xl leading-normal'
+  if (length < 260) return 'text-lg md:text-xl leading-normal'
+  if (length < 600) return 'text-base md:text-lg leading-relaxed'
+  return 'text-base leading-relaxed'
 }
 
 const TILTS = ['-rotate-[0.6deg]', 'rotate-[0.4deg]', '-rotate-[0.3deg]', 'rotate-[0.5deg]']

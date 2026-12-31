@@ -163,7 +163,7 @@ export function WordsSoup({ words, onSelect, frozen }: WordsSoupProps) {
             e.preventDefault()
             onSelect(w.id)
           }}
-          className="text-lg leading-none text-foreground hover:text-accent transition-[transform,color] duration-100 ease-out"
+          className="text-base leading-none text-foreground hover:text-accent transition-[transform,color] duration-100 ease-out"
         >
           {w.title}
         </a>

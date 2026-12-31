@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { EB_Garamond } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
 // Greek and Cyrillic are needed by the etymologies in /reading/words
-const garamond = EB_Garamond({
+const sourceSans = Source_Sans_3({
   subsets: ["latin", "latin-ext", "greek", "greek-ext", "cyrillic"],
   style: ["normal", "italic"],
-  variable: "--font-garamond",
+  variable: "--font-source-sans",
 });
 
 const berkeleyMono = localFont({
@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${garamond.variable} ${berkeleyMono.variable}`}>
+    <html lang="en" className={`${sourceSans.variable} ${berkeleyMono.variable}`}>
       <body>
         <SiteHeader />
         {children}

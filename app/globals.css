@@ -41,10 +41,9 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-garamond), Garamond, Georgia, "Noto Serif CJK JP", "Hiragino Mincho ProN", serif;
-    font-size: 1.25rem;
-    line-height: 1.5;
-    font-variant-numeric: oldstyle-nums;
+    font-family: var(--font-source-sans), "Helvetica Neue", Arial, "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
     overflow-wrap: break-word;
   }
 
@@ -73,15 +72,17 @@
   }
 
   h1 {
-    font-size: 2.6rem;
-    line-height: 1.1;
+    font-size: 2.1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     text-wrap: pretty;
   }
 
   code,
   pre {
     font-family: var(--font-mono);
-    font-size: 0.78em;
+    font-size: 0.86em;
   }
 
   pre {
@@ -119,7 +120,8 @@
 
   .site-name {
     color: var(--foreground);
-    font-size: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
   }
 
   .site-header nav {
@@ -170,8 +172,9 @@
   .page > h2,
   .prose-text h2 {
     margin: 3rem 0 1rem;
-    font-size: 1.65rem;
-    line-height: 1.2;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.25;
   }
 
   .heading-link {
@@ -188,8 +191,8 @@
    * Home
    */
   .home > p:first-child {
-    font-size: 1.45rem;
-    line-height: 1.45;
+    font-size: 1.3rem;
+    line-height: 1.5;
   }
 
   /*
@@ -204,8 +207,8 @@
   }
 
   .entry h3 {
-    font-size: 1.25rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 600;
     line-height: 1.35;
   }
 
@@ -215,7 +218,7 @@
 
   .entry-aside {
     color: var(--gray);
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     line-height: 1.45;
   }
 
@@ -280,7 +283,7 @@
 
   .prose-text h3 {
     margin: 2rem 0 0.75rem;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: 600;
   }
 
@@ -313,7 +316,7 @@
   .prose-text figcaption {
     margin-top: 0.6rem;
     color: var(--gray);
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     line-height: 1.4;
   }
 
@@ -321,7 +324,7 @@
     display: block;
     max-width: fit-content;
     overflow-x: auto;
-    font-variant-numeric: lining-nums tabular-nums;
+    font-variant-numeric: tabular-nums;
   }
 
   .prose-text :is(th, td) {
@@ -340,7 +343,7 @@
   }
 
   .prose-text :is(.footnotes, #bibliography-section) {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     line-height: 1.45;
   }
 
@@ -390,7 +393,7 @@
     margin-bottom: 0.9rem;
     overflow: hidden;
     color: var(--gray);
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-style: normal;
     line-height: 1.4rem;
     mask-image: linear-gradient(#000 2.8rem, transparent 4.2rem);
