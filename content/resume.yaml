@@ -1,0 +1,174 @@
+name: Victor Rodriguez
+headline: HPC research engineer
+location: Paris, France
+email: v.rodriguez.radius@gmail.com
+github: https://github.com/Epsylene
+website: https://epsylene.dev
+
+summary: >-
+  HPC research engineer specialized in GPU computing and performance
+  optimization. Master’s degrees in numerical physics and graphics
+  programming. Experienced in C++, Python, Kokkos, CUDA, and MPI, currently
+  porting a climate model I/O library to GPU at CEA.
+
+skills:
+  - name: Languages
+    items: C++, Rust, Python, Fortran, C, x86-64 asm, LaTeX
+  - name: Technologies
+    items: Linux, Git, CMake, OpenMP, MPI, CUDA, OpenGL
+
+experience:
+  - title: Research Engineer
+    org: CEA/LSCE
+    orgLink: https://www.lsce.ipsl.fr/en/home-public/
+    dates: 3/2026 – ongoing
+    description: >-
+      Working for the [CALCULS](https://www.lsce.ipsl.fr/en/climat-cycles/calculs/)
+      team at CEA/LSCE, focusing on rewriting the XIOS scientific I/O library
+      with Kokkos to enable GPU support.
+
+  - title: M2 Internship
+    org: BUF Compagnie
+    orgLink: https://buf.com/
+    dates: 3/2025 – 8/2025
+    description: Development and integration of a large-scale PBD grain solver.
+
+  - title: M2 Internship
+    org: CEA/LCAN
+    orgLink: https://www.cea.fr/
+    dates: 2/2024 – 8/2024
+    description: Benchmarking and development of a Kokkos-based HPC GPU diffusion solver.
+
+education:
+  - title: Master ID3D (Image, Développement et Technologies 3D)
+    org: University Claude Bernard Lyon 1 (France)
+    dates: 9/2024 – 6/2025
+    description: >-
+      Second year of Master's degree in informatics, specializing in graphics
+      engineering. Passed with honours.
+
+  - title: Master of Computational Physics (CompuPhys)
+    org: University of Besançon (France)
+    dates: 9/2023 – 6/2024
+    description: >-
+      Second year of Master's degree in physics, specializing in numerical
+      physics. Passed with high honours.
+
+  - title: Master of Physics (1st year)
+    org: University of Strasbourg (France)
+    dates: 9/2022 – 6/2023
+    description: >-
+      Enrolled in the complementary graduate program [QMat](https://qmat.unistra.fr/)
+      and participated in the 2023 edition of the
+      [FPT (French Physicists' Tournament)](https://france.iptnet.info/).
+
+  - title: Bachelor of Fundamental Physics
+    org: University of Strasbourg (France)
+    dates: 9/2021 – 5/2022
+    description: Passed with high honours.
+
+  - title: MPA (Mathématiques et Physique Approfondies)
+    org: University of Strasbourg (France)
+    dates: 9/2019 – 5/2021
+    description: Math and physics double major. Passed with honours.
+
+languages: "**English** – C1 (TOEIC), **French** – native, **Spanish** – native"
+
+projects:
+  - title: axolotl-os
+    date: 2026
+    link: https://github.com/Epsylene/axolotl-os
+    image: /assets/projects/axolotl-os.png
+    description: >-
+      A (very early-stage) 64-bit OS written from scratch in Rust, for fun. For
+      now, it comprises a UEFI bootloader, which sets up the page tables and
+      loads the kernel, and a small higher-half kernel that can print text to
+      the screen.
+    resume:
+      stack: UEFI, Rust
+      text: >-
+        OS project, written from scratch in Rust. Currently consisting of a UEFI
+        bootloader and the higher-half kernel it boots to.
+
+  - title: kiln
+    date: 2026
+    link: https://github.com/Epsylene/kiln
+    image: /assets/projects/kiln.png
+    description: >-
+      Small compiler from textual LLVM IR to x86-64 assembly, written in Rust
+      with no dependencies, as a learning project. Currently handles integer
+      arithmetic in functions without parameters.
+
+  - title: minigl
+    date: 2025
+    link: https://github.com/Epsylene/minigl
+    image: /assets/projects/minigl.png
+    description: >-
+      OpenGL library to provide common functionality for my graphics programming
+      projects. It comprises abstractions over the core OpenGL API to provide a
+      more modern and C++-like interface, as well as utilities for windows (via
+      GLFW), mesh loading, colors and math (GLM).
+    resume:
+      stack: OpenGL, C++
+      text: A small OpenGL 3D graphics library.
+
+  - title: caliban
+    date: 2024
+    link: https://github.com/Epsylene/caliban
+    image: /assets/projects/caliban.png
+    description: >-
+      Implementation of the [Rust Vulkan tutorial](https://kylemayes.github.io/vulkanalia/introduction.html),
+      with a Vulkan renderer pipeline, a simple camera system, and a mesh loader
+      for .obj files.
+    resume:
+      stack: Vulkan, Rust
+      text: An experimental Vulkan renderer written in Rust.
+
+  - title: nessie
+    date: 2024
+    link: https://github.com/Epsylene/nessie
+    image: /assets/projects/nessie.png
+    description: >-
+      NES emulator in Rust, based on the tutorial at
+      [https://bugzmanov.github.io/nes_ebook/](https://bugzmanov.github.io/nes_ebook/).
+      Currently implements the CPU.
+
+  - title: trout-treewalk
+    date: 2024
+    link: https://github.com/Epsylene/trout/tree/master/treewalk
+    image: /assets/projects/trout.png
+    description: >-
+      Treewalk interpreter for a simple dynamically-typed programming language,
+      from the first part of the book [*Crafting Interpreters*](https://craftinginterpreters.com/)
+      by Robert Nystrom, implemented in Rust with some changes along the way.
+
+  - title: Ilya
+    date: 2023
+    link: https://github.com/Epsylene/Ilya
+    image: /assets/projects/ilya.png
+    description: >-
+      Simple raytracer based on the [Ray Tracing in One Weekend](https://raytracing.github.io/)
+      series, written in C++. It features transparent materials, isotropic
+      scattering, a BVH acceleration structure, as well as importance sampling
+      for lights and materials.
+    resume:
+      stack: Raytracing, C++
+      text: >-
+        A basic raytracer. Currently implements different types of materials,
+        importance sampling and a basic BVH tree.
+
+  - title: Sirius
+    date: 2023
+    link: https://github.com/Epsylene/Sirius
+    image: /assets/projects/sirius.png
+    description: >-
+      Educational 3D graphics engine written in C++ and OpenGL. Mainly based on
+      the [LearnOpenGL](https://learnopengl.com/) tutorials.
+
+  - title: CHIP-8
+    date: 2022
+    link: https://github.com/Epsylene/CHIP-8
+    image: /assets/projects/chip8.png
+    description: >-
+      An implementation of Austin Morlan's [CHIP-8 emulator](https://austinmorlan.com/posts/chip8_emulator/)
+      in C++, using SDL2 for input and rendering.
