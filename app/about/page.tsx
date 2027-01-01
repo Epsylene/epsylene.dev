@@ -19,9 +19,10 @@ export default async function About() {
     <main className="page">
       <h1>Victor Rodriguez</h1>
       <p className="subtitle">
-        HPC research engineer in Paris, France.{' '}
-        <a href="mailto:v.rodriguez.radius@gmail.com">v.rodriguez.radius@gmail.com</a>,{' '}
-        <a href="https://github.com/Epsylene">GitHub</a>,{' '}
+        HPC research engineer in Paris, France.
+        <br />
+        <a href="mailto:v.rodriguez.radius@gmail.com">v.rodriguez.radius@gmail.com</a>{' · '}
+        <a href="https://github.com/Epsylene">GitHub</a>{' · '}
         <a href="/resume.pdf">résumé as PDF</a>
       </p>
       {content}
