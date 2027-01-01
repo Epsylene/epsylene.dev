@@ -44,33 +44,33 @@ education:
     org: University Claude Bernard Lyon 1 (France)
     dates: 9/2024 – 6/2025
     description: >-
-      Second year of Master's degree in informatics, specializing in graphics
-      engineering. Passed with honours.
+      Master's degree in informatics, specializing in graphics engineering.
+      Passed with honours.
 
   - title: Master of Computational Physics (CompuPhys)
     org: University of Besançon (France)
-    dates: 9/2023 – 6/2024
+    dates: 9/2022 – 6/2024
     description: >-
-      Second year of Master's degree in physics, specializing in numerical
-      physics. Passed with high honours.
+      Master's degree in physics, specializing in numerical physics. Passed with
+      high honours.
 
-  - title: Master of Physics (1st year)
-    org: University of Strasbourg (France)
-    dates: 9/2022 – 6/2023
-    description: >-
-      Enrolled in the complementary graduate program [QMat](https://qmat.unistra.fr/)
-      and participated in the 2023 edition of the
-      [FPT (French Physicists' Tournament)](https://france.iptnet.info/).
+  # - title: Master of Physics (1st year)
+  #   org: University of Strasbourg (France)
+  #   dates: 9/2022 – 6/2023
+  #   description: >-
+  #     Enrolled in the complementary graduate program [QMat](https://qmat.unistra.fr/)
+  #     and participated in the 2023 edition of the
+  #     [FPT (French Physicists' Tournament)](https://france.iptnet.info/).
 
   - title: Bachelor of Fundamental Physics
     org: University of Strasbourg (France)
-    dates: 9/2021 – 5/2022
+    dates: 9/2019 – 5/2022
     description: Passed with high honours.
 
-  - title: MPA (Mathématiques et Physique Approfondies)
-    org: University of Strasbourg (France)
-    dates: 9/2019 – 5/2021
-    description: Math and physics double major. Passed with honours.
+  # - title: MPA (Mathématiques et Physique Approfondies)
+  #   org: University of Strasbourg (France)
+  #   dates: 9/2019 – 5/2021
+  #   description: Math and physics double major. Passed with honours.
 
 languages: "**English** – C1 (TOEIC), **French** – native, **Spanish** – native"
 
