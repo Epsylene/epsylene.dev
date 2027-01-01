@@ -179,13 +179,13 @@ export function ResumeDocument({ resume, projects }: { resume: Resume, projects:
             </Link>
           }
         >
-          {projects.map(({ title, link, resume }) => (
+          {projects.map(({ title, stack, link, resume }) => (
             <Entry
               key={title}
-              aside={resume.stack}
+              aside={stack}
               title={title}
               side={<Address href={link} />}
-              text={resume.text}
+              text={resume}
             />
           ))}
         </Section>

@@ -7,7 +7,7 @@ website: https://epsylene.dev
 
 summary: >-
   HPC research engineer specialized in GPU computing and performance
-  optimization. Master’s degrees in numerical physics and graphics
+  optimization. Master's degrees in numerical physics and graphics
   programming. Experienced in C++, Python, Kokkos, CUDA, and MPI, currently
   porting a climate model I/O library to GPU at CEA.
 
@@ -27,13 +27,13 @@ experience:
       team at CEA/LSCE, focusing on rewriting the XIOS scientific I/O library
       with Kokkos to enable GPU support.
 
-  - title: M2 Internship
+  - title: Master's Internship
     org: BUF Compagnie
     orgLink: https://buf.com/
     dates: 3/2025 – 8/2025
     description: Development and integration of a large-scale PBD grain solver.
 
-  - title: M2 Internship
+  - title: Master's Internship
     org: CEA/LCAN
     orgLink: https://www.cea.fr/
     dates: 2/2024 – 8/2024
@@ -77,6 +77,7 @@ languages: "**English** – C1 (TOEIC), **French** – native, **Spanish** – n
 projects:
   - title: axolotl-os
     date: 2026
+    stack: UEFI, Rust
     link: https://github.com/Epsylene/axolotl-os
     image: /assets/projects/axolotl-os.png
     description: >-
@@ -84,14 +85,13 @@ projects:
       now, it comprises a UEFI bootloader, which sets up the page tables and
       loads the kernel, and a small higher-half kernel that can print text to
       the screen.
-    resume:
-      stack: UEFI, Rust
-      text: >-
-        OS project, written from scratch in Rust. Currently consisting of a UEFI
-        bootloader and the higher-half kernel it boots to.
+    resume: >-
+      OS project, written from scratch in Rust. Currently consisting of a UEFI
+      bootloader and the higher-half kernel it boots to.
 
   - title: kiln
     date: 2026
+    stack: LLVM, Rust
     link: https://github.com/Epsylene/kiln
     image: /assets/projects/kiln.png
     description: >-
@@ -101,6 +101,7 @@ projects:
 
   - title: minigl
     date: 2025
+    stack: OpenGL, C++
     link: https://github.com/Epsylene/minigl
     image: /assets/projects/minigl.png
     description: >-
@@ -108,24 +109,22 @@ projects:
       projects. It comprises abstractions over the core OpenGL API to provide a
       more modern and C++-like interface, as well as utilities for windows (via
       GLFW), mesh loading, colors and math (GLM).
-    resume:
-      stack: OpenGL, C++
-      text: A small OpenGL 3D graphics library.
+    resume: A small OpenGL 3D graphics library.
 
   - title: caliban
     date: 2024
+    stack: Vulkan, Rust
     link: https://github.com/Epsylene/caliban
     image: /assets/projects/caliban.png
     description: >-
       Implementation of the [Rust Vulkan tutorial](https://kylemayes.github.io/vulkanalia/introduction.html),
       with a Vulkan renderer pipeline, a simple camera system, and a mesh loader
       for .obj files.
-    resume:
-      stack: Vulkan, Rust
-      text: An experimental Vulkan renderer written in Rust.
+    resume: An experimental Vulkan renderer written in Rust.
 
   - title: nessie
     date: 2024
+    stack: Rust
     link: https://github.com/Epsylene/nessie
     image: /assets/projects/nessie.png
     description: >-
@@ -135,6 +134,7 @@ projects:
 
   - title: trout-treewalk
     date: 2024
+    stack: Rust
     link: https://github.com/Epsylene/trout/tree/master/treewalk
     image: /assets/projects/trout.png
     description: >-
@@ -144,6 +144,7 @@ projects:
 
   - title: Ilya
     date: 2023
+    stack: Raytracing, C++
     link: https://github.com/Epsylene/Ilya
     image: /assets/projects/ilya.png
     description: >-
@@ -151,14 +152,13 @@ projects:
       series, written in C++. It features transparent materials, isotropic
       scattering, a BVH acceleration structure, as well as importance sampling
       for lights and materials.
-    resume:
-      stack: Raytracing, C++
-      text: >-
-        A basic raytracer. Currently implements different types of materials,
-        importance sampling and a basic BVH tree.
+    resume: >-
+      A basic raytracer. Currently implements different types of materials,
+      importance sampling and a basic BVH tree.
 
   - title: Sirius
     date: 2023
+    stack: OpenGL, C++
     link: https://github.com/Epsylene/Sirius
     image: /assets/projects/sirius.png
     description: >-
@@ -167,6 +167,7 @@ projects:
 
   - title: CHIP-8
     date: 2022
+    stack: SDL2, C++
     link: https://github.com/Epsylene/CHIP-8
     image: /assets/projects/chip8.png
     description: >-

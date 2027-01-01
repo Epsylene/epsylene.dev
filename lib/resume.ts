@@ -15,11 +15,12 @@ export interface Position {
 export interface Project {
   title: string
   date: number
+  stack: string
   link: string
   image: string
   description: string
-  // Only for the projects shown on the résumé
-  resume?: { stack: string, text: string }
+  // Shorter text, only for the projects shown on the résumé
+  resume?: string
 }
 
 export interface Resume {

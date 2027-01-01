@@ -48,9 +48,9 @@ export default function About() {
       <Positions positions={resume.experience} />
 
       <H2>Projects</H2>
-      {getResumeProjects().map(({ title, link, resume }) => (
-        <Entry key={title} aside={resume.stack} title={title} href={link}>
-          <p><Inline text={resume.text} /></p>
+      {getResumeProjects().map(({ title, stack, link, resume }) => (
+        <Entry key={title} aside={stack} title={title} href={link}>
+          <p><Inline text={resume} /></p>
         </Entry>
       ))}
       <p>More on the <Link href="/projects">projects page</Link>.</p>
