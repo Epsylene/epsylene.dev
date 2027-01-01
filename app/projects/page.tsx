@@ -6,7 +6,7 @@ import { getProjects } from '@/lib/resume'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Programming projects: rendering, emulators, systems',
+  description: 'Rendering, emulators, systems, and a collection of words',
 }
 
 export default function Projects() {

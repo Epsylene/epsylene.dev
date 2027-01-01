@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
-// Greek and Cyrillic are needed by the etymologies in /reading/words
+// Greek and Cyrillic are needed by the etymologies in /projects/words
 const sourceSans = Source_Sans_3({
   subsets: ["latin", "latin-ext", "greek", "greek-ext", "cyrillic"],
   style: ["normal", "italic"],

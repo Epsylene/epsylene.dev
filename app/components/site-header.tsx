@@ -7,7 +7,6 @@ const SECTIONS = [
   { href: '/about', label: 'About' },
   { href: '/writing', label: 'Writing' },
   { href: '/projects', label: 'Projects' },
-  { href: '/reading', label: 'Reading' },
 ]
 
 export function SiteHeader() {

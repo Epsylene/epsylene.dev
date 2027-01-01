@@ -19,6 +19,8 @@ export interface Project {
   link: string
   image: string
   description: string
+  // Left out of every list; its page, if on this site, can still be visited
+  hidden?: boolean
   // Shorter text, only for the projects shown on the résumé
   resume?: string
 }
@@ -49,7 +51,7 @@ export function getResume(): Resume {
 
 // Newest first, then by title
 export function getProjects(): Project[] {
-  return load().projects.sort((a, b) =>
+  return load().projects.filter(project => !project.hidden).sort((a, b) =>
     b.date - a.date || a.title.localeCompare(b.title, 'en')
   )
 }

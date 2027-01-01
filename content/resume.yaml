@@ -89,6 +89,14 @@ projects:
       OS project, written from scratch in Rust. Currently consisting of a UEFI
       bootloader and the higher-half kernel it boots to.
 
+  - title: Excerpts
+    hidden: true
+    date: 2026
+    stack: React, TypeScript
+    link: /projects/excerpts
+    image: /assets/projects/excerpts.png
+    description: A book of quotes and passages.
+
   - title: kiln
     date: 2026
     stack: LLVM, Rust
@@ -110,6 +118,13 @@ projects:
       more modern and C++-like interface, as well as utilities for windows (via
       GLFW), mesh loading, colors and math (GLM).
     resume: A small OpenGL 3D graphics library.
+
+  - title: Words
+    date: 2025
+    stack: React, TypeScript
+    link: /projects/words
+    image: /assets/projects/words.png
+    description: Words and their etymologies (in French).
 
   - title: caliban
     date: 2024
