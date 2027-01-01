@@ -195,6 +195,27 @@
     line-height: 1.5;
   }
 
+  .vortex-street {
+    position: relative;
+    margin-block: 3rem;
+  }
+
+  /* On small screens the wake is cropped instead of getting too fine to see */
+  .vortex-street img {
+    width: 100%;
+    height: auto;
+    min-height: 10.5rem;
+    object-fit: cover;
+    object-position: left;
+  }
+
+  .vortex-street figcaption {
+    margin-top: 0.5rem;
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
   /*
    * Entries: a title and its description, with an aside in the margin
    */
@@ -364,6 +385,12 @@
 
   .entry-aside {
     padding-top: 0.15rem;
+  }
+
+  .vortex-street figcaption {
+    position: absolute;
+    top: 100%;
+    left: calc(var(--text) + var(--gap));
   }
 
   .projects .entry-aside {
